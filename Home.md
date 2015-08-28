@@ -165,10 +165,14 @@ jdbc.executors=100
 ```
 cd ~/source/QPush
 ls qpush.sql
+```
+登录MySql，创建数据库和初始化表结构
+```
 mysql -uroot -p
 create database qpush;
 grant all on qpush.* to qpush@'%' identified by 'qpush!';
 flush privileges;
-use qupsh;
+use qpush;
 source qpush.sql
 show tables;
+````
