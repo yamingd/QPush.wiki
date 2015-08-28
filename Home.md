@@ -42,8 +42,15 @@ net.ipv4.tcp_max_tw_buckets = 5000
 ```
 
 4.安装Redis
+```
+https://github.com/antirez/redis
+```
 
 5.安装MySQL
+```
+http://www.cnblogs.com/shanyou/p/3278692.html
+http://www.tuicool.com/articles/m6r6Bjj
+```
 
 ### 运行参数
 
