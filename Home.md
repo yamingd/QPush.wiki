@@ -4,14 +4,11 @@ Welcome to the QPush wiki!
 
 1. 创建运行用户(如jetty)
 2. 配置参数(/etc/security/limits.conf)
-
 ```
 * soft nofile 65535
 * hard nofile 65535
 ```
-
 3. 配置参数(/etc/sysctl.conf)
-
 ```
 vm.swappiness = 0
 vm.overcommit_memory = 1
@@ -41,7 +38,6 @@ net.ipv4.tcp_max_syn_backlog = 8192
 net.ipv4.tcp_max_tw_buckets = 5000
 
 ```
-
 ### 运行参数
 
 ### 部署
