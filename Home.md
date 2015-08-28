@@ -110,3 +110,38 @@ statementsCacheSize=100
 releaseHelperThreads=3
 ```
 根据自己的参数修改jdbcUrl, username, password。同时请参考jdbc组件的官网(http://www.jolbox.com/)来强化配置
+
+3.3 QPush Gateway参数($HOME/qpush/conf/gateway.properties)
+```
+server.actors=10
+server.workers=10
+server.port=9080
+
+dispatcher.interval=100
+dispatcher.thread_min=10
+dispatcher.thread_max=100
+dispatcher.broadcast_limit=100
+
+handler.executors=100
+
+payloadQueue=payloadRedisQueue
+
+apns.sandbox=true
+jdbc.executors=100
+```
+当设置apns.sandbox=true是使用Apple的开发者调试模式，设为fasle为生产模式，Apple证书路径在QPush的表product里配置(如下所示)
+```
+CREATE TABLE `product` (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '产品id',
+  `title` varchar(255) DEFAULT NULL COMMENT '产品名称',
+  `appKey` varchar(255) DEFAULT NULL COMMENT '产品key',
+  `secret` varchar(255) DEFAULT NULL COMMENT '产品secret',
+  `clientTypeid` tinyint(2) DEFAULT NULL COMMENT '客户端类别id, 判断消息的投递方式，在离线状态下',
+  `certPass` varchar(255) DEFAULT NULL COMMENT 'iOS推送证书密码(正式)',
+  `certPath` varchar(255) DEFAULT NULL COMMENT 'iOS推送证书路径(正式)',
+  `devCertPass` varchar(255) DEFAULT NULL COMMENT 'iOS推送证书密码(开发)',
+  `devCertPath` varchar(255) DEFAULT NULL COMMENT 'iOS推送证书路径(开发)',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `ix_product_key` (`appKey`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COMMENT='产品表';
+```
