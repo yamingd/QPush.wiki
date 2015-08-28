@@ -158,3 +158,17 @@ payloadQueue=payloadRedisQueue
 jdbc.executors=100
 ```
 上面的server.port需要在业务服务端，结合qpush.client.jar一起使用
+
+经过上面6步已经准备好参数、源码，接下来是安装数据库
+
+4.安装MySQL数据库
+```
+cd ~/source/QPush
+ls qpush.sql
+mysql -uroot -p
+create database qpush;
+grant all on qpush.* to qpush@'%' identified by 'qpush!';
+flush privileges;
+use qupsh;
+source qpush.sql
+show tables;
