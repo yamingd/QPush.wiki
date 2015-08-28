@@ -1,16 +1,16 @@
 Welcome to the QPush wiki!
 
-### 运行环境
+### 一、运行环境
 
-创建运行用户(如jetty), 得到运行目录/home/jetty
+1.创建运行用户(如jetty), 得到运行目录/home/jetty
 
-配置参数(/etc/security/limits.conf)
+2.配置参数(/etc/security/limits.conf)
 ```
 * soft nofile 65535
 * hard nofile 65535
 ```
 
-配置参数(/etc/sysctl.conf)
+3.配置参数(/etc/sysctl.conf)
 ```
 vm.swappiness = 0
 vm.overcommit_memory = 1
@@ -40,6 +40,10 @@ net.ipv4.tcp_max_syn_backlog = 8192
 net.ipv4.tcp_max_tw_buckets = 5000
 
 ```
+
+4. 安装Redis
+5. 安装MySQL
+
 ### 运行参数
 
 ### 部署
