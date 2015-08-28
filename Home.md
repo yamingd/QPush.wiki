@@ -3,11 +3,13 @@ Welcome to the QPush wiki!
 ### 运行环境
 
 创建运行用户(如jetty), 得到运行目录/home/jetty
+
 配置参数(/etc/security/limits.conf)
 ```
 * soft nofile 65535
 * hard nofile 65535
 ```
+
 配置参数(/etc/sysctl.conf)
 ```
 vm.swappiness = 0
