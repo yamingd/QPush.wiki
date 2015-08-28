@@ -129,6 +129,7 @@ payloadQueue=payloadRedisQueue
 apns.sandbox=true
 jdbc.executors=100
 ```
+上面server.port是使用在手机端的连接里
 当设置apns.sandbox=true是使用Apple的开发者调试模式，设为fasle为生产模式，Apple证书路径在QPush的表product里配置(如下所示)
 ```
 CREATE TABLE `product` (
@@ -145,3 +146,15 @@ CREATE TABLE `product` (
   UNIQUE KEY `ix_product_key` (`appKey`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COMMENT='产品表';
 ```
+
+3.4 QPush Publisher参数($HOME/qpush/conf/publisher.properties)
+```
+server.actors=10
+server.workers=10
+server.port=9180
+
+payloadQueue=payloadRedisQueue
+
+jdbc.executors=100
+```
+上面的server.port需要在业务服务端，结合qpush.client.jar一起使用
