@@ -2,7 +2,7 @@ Welcome to the QPush wiki!
 
 ### 一、运行环境
 
-1.创建运行用户(如jetty), 得到运行目录/home/jetty
+1.创建运行用户(如jetty), 得到运行目录(记为 $RUN_FOLDER )/home/jetty
 
 2.配置参数(/etc/security/limits.conf)
 ```
@@ -52,6 +52,60 @@ http://www.cnblogs.com/shanyou/p/3278692.html
 http://www.tuicool.com/articles/m6r6Bjj
 ```
 
-### 运行参数
+### 二、部署
+1.下载并准备好源码
+```
+su - jetty
+mkdir -p source
+cd source
+git clone https://github.com/yamingd/QPush.git
+cp -f Deploy/qpush.zip ../
+cp -f Deploy/deploy_qpush.sh ../
+cd ../
+unzip -o qpush.zip
+chmod +x deploy_qpush.sh
 
-### 部署
+```
+
+2.若系统没有安装gradle (http://gradle.org/) 
+```
+cd ~/source/QPush
+./gradlew build
+```
+这个时候会看到下载gradle的进度，等待下载完成和上面的命令执行完成.
+
+接下来需要配置gradle到.bash_profile，方便全局使用
+```
+PATH=$PATH:$HOME/bin:$HOME/gradle-2.5/bin
+export PATH
+```
+
+当然上面也可以直接到http://gradle.org/下载安装包到$HOME，然后解压出来，只要把正确的gradle目录配置到$PATH里即可
+
+3.配置QPush参数
+3.1 Redis参数($HOME/qpush/conf/jedis.properties)
+```
+host=127.0.0.1
+port=63790
+maxActive=50
+maxIdle=10
+maxWait=5000
+```
+根据自己的环境修改host, port, maxWait, MaxActive, maxIdel
+
+3.2 MySQL参数($HOME/qpush/conf/jdbc.properties)
+```
+driverClass=com.mysql.jdbc.Driver
+jdbcUrl=jdbc:mysql://127.0.0.1:33060/qpush?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&autoReconnect=true&failOverReadOnly=false&rewriteBatchedStatements=true
+username=qpush
+password=qpush!
+idleConnectionTestPeriod=60
+idleMaxAge=240
+maxConnectionsPerPartition=30
+minConnectionsPerPartition=10
+partitionCount=3
+acquireIncrement=10
+statementsCacheSize=100
+releaseHelperThreads=3
+```
+根据自己的参数修改jdbcUrl, username, password。同时请参考jdbc组件的官网(http://www.jolbox.com/)来强化配置
