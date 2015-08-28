@@ -52,7 +52,7 @@ http://www.cnblogs.com/shanyou/p/3278692.html
 http://www.tuicool.com/articles/m6r6Bjj
 ```
 
-### 二、部署
+### 二、构建QPush
 1.下载并准备好源码
 ```
 su - jetty
@@ -176,3 +176,33 @@ use qpush;
 source qpush.sql
 show tables;
 ````
+
+5.配置qpush服务为开机起动
+```
+cd /etc/init.d/
+ln -s /home/jetty/qpush/gateway/bin/start.sh qpush-gateway
+ln -s /home/jetty/qpush/publisher/bin/start.sh qpush-publisher
+chkconfig --add qpush-gateway
+chkconfig --level 2345 qpush-gateway on
+
+chkconfig --add qpush-publisher
+chkconfig --level 2345 qpush-publisher on
+```
+
+### 三、部署
+```
+cd $HOME
+sh deploy-qpush.sh
+```
+
+启动publish
+```
+sudo service qpush-publisher stop
+sudo service qpush-publisher start
+```
+
+启动gateway
+````
+sudo service qpush-gateway stop
+sudo service qpush-gateway start
+```
