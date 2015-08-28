@@ -2,13 +2,13 @@ Welcome to the QPush wiki!
 
 ### 运行环境
 
-1. 创建运行用户(如jetty)
-2. 配置参数(/etc/security/limits.conf)
+创建运行用户(如jetty), 得到运行目录/home/jetty
+配置参数(/etc/security/limits.conf)
 ```
 * soft nofile 65535
 * hard nofile 65535
 ```
-3. 配置参数(/etc/sysctl.conf)
+配置参数(/etc/sysctl.conf)
 ```
 vm.swappiness = 0
 vm.overcommit_memory = 1
