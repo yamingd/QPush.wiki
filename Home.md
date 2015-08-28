@@ -83,6 +83,7 @@ export PATH
 当然上面也可以直接到 http://gradle.org/ 下载安装包到$HOME，然后解压出来，只要把正确的gradle目录配置到$PATH里即可
 
 3.配置QPush参数
+
 3.1 Redis参数($HOME/qpush/conf/jedis.properties)
 ```
 host=127.0.0.1
